@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Health Scanner</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="font-sans antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <div class="bg-gray-800 text-gray-300 py-2 text-sm">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-envelope mr-2"></i>info@planthealth.com</span>
+                <span><i class="fas fa-map-marker-alt mr-2"></i>Global Research Center, Earth</span>
+            </div>
+            <div>
+                <span>A Service by Enviro-Tech</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto flex justify-between items-center py-4 px-4">
+            <div class="flex items-center">
+                <img src="https://img.icons8.com/ios-filled/50/10B981/plant.png" alt="PlantCare Logo" class="h-10 w-10 mr-3">
+                <span class="text-3xl font-bold text-green-700">Plant<span class="text-orange-500">Care</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-lg font-semibold">
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="home">Home</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="about">About</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="how-it-works">How It Works</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="faq">FAQ</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="contact">Contact</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 transition duration-300" data-tab="guidance">Guidance</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-600 hover:text-green-600 hidden md:block">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                <a href="#" class="nav-link bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition duration-300 shadow-lg" data-tab="detector">
+                    Start Detection
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <section id="home-content" class="content-section relative bg-gradient-to-r from-green-800 to-green-600 h-screen-75 flex items-center overflow-hidden">
+            <img src="https://images.pexels.com/photos/1036858/pexels-photo-1036858.jpeg" class="absolute inset-0 w-full h-full object-cover opacity-30 z-0" alt="Background Image">
+            <div class="absolute inset-0 w-full h-full bg-black opacity-40 z-0"></div>
+
+            <div class="container mx-auto flex flex-col md:flex-row items-center relative z-10 px-4 py-16">
+                <div class="w-full md:w-1/2 text-white text-center md:text-left mb-8 md:mb-0">
+                    <p class="text-orange-300 text-lg mb-2 uppercase tracking-wide">Analysis</p>
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                        DETECT <span class="text-orange-400">PLANT</span> PESTS & DISEASES
+                    </h1>
+                    <p class="text-gray-200 text-xl mb-8 leading-relaxed">
+                        Upload an image of your plant, and our intelligent system will help you identify what's wrong, fast.
+                    </p>
+                    <a href="#" class="nav-link bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full text-xl transition duration-300 transform scale-100 hover:scale-105 shadow-xl" data-tab="detector">
+                        Get Started Now
+                    </a>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+                    <img src="https://via.placeholder.com/500x400/8BC34A/FFFFFF?text=Plant+Scan" alt="Plant Scanning" class="rounded-lg shadow-2xl max-w-full h-auto hidden md:block">
+                </div>
+            </div>
+        </section>
+
+        <section id="detector-content" class="content-section hidden relative py-16 flex items-center justify-center p-4 min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://treenewal.com/wp-content/uploads/2022/05/plant_health_care.jpg');"></div>
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+
+            <div class="relative z-10 bg-white shadow-2xl rounded-2xl p-10 w-full max-w-lg transition duration-500">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-2 text-center">
+                    🌱 Plant Health Check
+                </h1>
+                <p class="text-center text-gray-500 mb-8">
+                    Identify potential diseases quickly and easily.
+                </p>
+                <input type="file" id="imageUpload" accept="image/*" class="hidden">
+                <div id="upload-prompt" class="text-center mb-8">
+                    <button onclick="document.getElementById('imageUpload').click()" id="selectBtn" class="w-full py-4 bg-green-500 text-white font-bold text-xl rounded-xl shadow-lg shadow-green-400/50 hover:bg-emerald-600 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-green-300 flex items-center justify-center space-x-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-2-6h-4m-2 0a2 2 0 00-2 2v5m-4 0a2 2 0 002 2h4a2 2 0 002-2v-5a2 2 0 00-2-2h-4z" /></svg>
+                        <span>Select Plant Image</span>
+                    </button>
+                    <p class="text-sm text-gray-500 mt-3">Click the button above to browse your device.</p>
+                </div>
+                <div id="preview-container" class="hidden text-center mb-6">
+                    <img id="image-preview" src="#" alt="Image Preview" class="mx-auto rounded-lg shadow-md max-w-full h-auto border border-gray-200">
+                </div>
+                <button id="detect-button" class="hidden w-full py-3 bg-blue-500 text-white font-bold text-xl rounded-xl shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-blue-300 flex items-center justify-center space-x-3">
+                    <i class="fas fa-microscope mr-3"></i> Analyze Plant
+                </button>
+                <div id="results" class="mt-8 text-left hidden p-6 bg-green-50 rounded-lg border border-green-200">
+                    <h2 class="text-2xl font-bold text-green-700 mb-2">Detection Results</h2>
+                    <p id="result-text" class="mt-2 text-lg text-gray-800 leading-relaxed"></p>
+                    <div id="loading-spinner" class="hidden text-center mt-4">
+                        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4 mx-auto"></div>
+                        <p class="text-green-600 text-lg">Analyzing your plant...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-content" class="content-section hidden relative py-16 flex items-center justify-center min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/33041/syringa-lilac-flower-fresh.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative z-10 max-w-3xl p-8 rounded-lg shadow-lg bg-white bg-opacity-90">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">About PlantCare</h2>
+                <p class="text-gray-700 text-lg mb-4">We leverage cutting-edge AI and machine learning models trained on millions of plant images to provide instant, highly accurate pest and disease detection. Our goal is to empower growers and hobbyists worldwide with the information they need to protect their plants.</p>
+                <p class="text-gray-700 text-lg">Since our founding in 2022, we've helped save thousands of crops by catching issues early.</p>
+            </div>
+        </section>
+
+        <section id="how-it-works-content" class="content-section hidden relative py-16 flex items-center justify-center min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/1486974/pexels-photo-1486974.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative z-10 max-w-3xl p-8 rounded-lg shadow-lg bg-white bg-opacity-90">
+                <h2 class="text-4xl font-bold text-green-700 mb-6 text-center">How It Works (3 Steps)</h2>
+                <ol class="space-y-6 text-left">
+                    <li class="flex items-start space-x-4">
+                        <div class="text-3xl font-bold text-orange-500">1.</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800">Capture</h3>
+                            <p class="text-gray-600">Take a clear photo of the affected area (leaf, stem, or fruit) and upload it using the "Select Plant Image" button.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <div class="text-3xl font-bold text-orange-500">2.</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800">Analyze</h3>
+                            <p class="text-gray-600">Our AI model processes the image, comparing it against thousands of known pest and disease patterns in seconds.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start space-x-4">
+                        <div class="text-3xl font-bold text-orange-500">3.</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-800">Diagnose</h3>
+                            <p class="text-gray-600">Receive an instant diagnosis and a recommended course of action, complete with a confidence score.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="faq-content" class="content-section hidden relative py-16 flex items-center justify-center min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/235805/pexels-photo-235805.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative z-10 max-w-3xl p-8 rounded-lg shadow-lg bg-white bg-opacity-90">
+                <h2 class="text-4xl font-bold text-green-700 mb-6">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="border-b pb-2">
+                        <h3 class="font-semibold text-lg text-gray-800">Is the detection accurate?</h3>
+                        <p class="text-gray-600">Our model achieves over 95% accuracy for common diseases. For complex or rare issues, the confidence score will be lower.</p>
+                    </div>
+                    <div class="border-b pb-2">
+                        <h3 class="font-semibold text-lg text-gray-800">What plant types do you support?</h3>
+                        <p class="text-gray-600">We currently support over 50 major crop types and common houseplants, with more being added constantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-content" class="content-section hidden relative py-16 flex items-center justify-center min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/103417/pexels-photo-103417.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative z-10 max-w-3xl p-8 rounded-lg shadow-lg bg-white bg-opacity-90 text-center">
+                <h2 class="text-4xl font-bold text-green-700 mb-4">Contact Us</h2>
+                <p class="text-gray-700 mb-6">We'd love to hear from you!</p>
+                <p class="text-lg font-semibold text-gray-800"><i class="fas fa-envelope mr-2 text-green-500"></i>Email: support@plantcare.com</p>
+                <p class="text-lg font-semibold text-gray-800"><i class="fas fa-phone mr-2 text-green-500"></i>Phone: (555) 123-4567</p>
+            </div>
+        </section>
+
+        <section id="guidance-content" class="content-section hidden relative py-16 flex items-center justify-center p-4 min-h-screen">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.pexels.com/photos/4030066/pexels-photo-4030066.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="absolute inset-0 bg-green-900 opacity-60"></div>
+            <div class="relative z-10 bg-white shadow-2xl rounded-2xl p-10 w-full max-w-2xl transition duration-500">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-2 text-center">
+                    🧪 Fertilizer Guidance & Search
+                </h1>
+                <p class="text-center text-gray-500 mb-8">
+                    Instantly search for details on recommended fertilizers or nutrients.
+                </p>
+
+                <div class="mb-6">
+                    <label for="fertilizerQuery" class="block text-lg font-medium text-gray-700 mb-2">Enter Fertilizer Name (e.g., "Neem Oil" or "10-10-10")</label>
+                    <input type="text" id="fertilizerQuery" placeholder="Search a recommended fertilizer..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-accent focus:border-accent shadow-sm">
+                </div>
+
+                <button onclick="searchFertilizer()" id="fertilizerSearchBtn" class="w-full py-3 bg-green-500 text-white font-bold text-lg rounded-xl shadow-md hover:bg-emerald-600 transition duration-300 focus:outline-none focus:ring-4 focus:ring-green-300 flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    <span>Search for Fertilizer Details</span>
+                </button>
+
+                <div id="fertilizerResults" class="mt-8 p-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg shadow-md hidden">
+                    <h2 class="text-2xl font-bold text-blue-800 mb-2">🌍 Search Results</h2>
+                    <div id="fertilizerResultsList" class="space-y-4">
+                        </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 py-8">
+        <div class="container mx-auto text-center px-4">
+            
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
